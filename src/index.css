@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Lora", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  .dark body,
+  html.dark {
+    letter-spacing: 0.008em;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  /* Custom slim range sliders with accessible hit area */
+  input[type="range"] {
+    accent-color: #1d4ed8;
+    cursor: pointer;
+  }
+
+  .dark input[type="range"] {
+    accent-color: #60a5fa;
+  }
+}
+
+/* KaTeX typography harmony: keep inline limits unclipped and baseline-aligned */
+.math-prose {
+  white-space: pre-line;
+  line-height: 1.95;
+  overflow-wrap: break-word;
+}
+
+.math-inline {
+  display: inline;
+  white-space: normal;
+}
+
+.math-inline .katex {
+  font-size: 1.06em;
+  line-height: 1.25;
+  text-indent: 0;
+}
+
+.math-inline .katex .op-limits > .vlist-t {
+  overflow: visible;
+}
+
+.math-block {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 0.55rem 0.25rem;
+  margin: 0.5rem 0;
+  text-align: center;
+  -webkit-overflow-scrolling: touch;
+}
+
+.math-block .katex-display {
+  margin: 0;
+}
+
+.math-block .katex {
+  font-size: 1.12em;
+}
+
+/* Hide scrollbars cleanly on horizontal chip strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Respect user reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
